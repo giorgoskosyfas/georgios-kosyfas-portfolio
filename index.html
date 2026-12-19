@@ -305,6 +305,9 @@ dialog::backdrop{background:rgba(10,10,11,.6);backdrop-filter:blur(8px);-webkit-
 @media (max-width:700px){.gallery.two{grid-template-columns:1fr}}
 .gallery > img{width:100%;border-radius:12px;background:#F3F4F6}
 .gallery .wide{grid-column:1/-1}
+.gallery .embed{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0a0a0d}
+.gallery .embed iframe{display:block;width:100%;height:100%;border:0}
+@media (max-width:700px){.gallery .embed{aspect-ratio:4/5}}
 .gallery .browser{box-shadow:0 20px 40px -28px rgba(17,18,20,.5),0 0 0 1px var(--line)}
 .board{grid-column:1/-1;display:grid;grid-template-columns:1.3fr 1fr;border-radius:14px;overflow:hidden}
 @media (max-width:700px){.board{grid-template-columns:1fr}}
@@ -546,10 +549,10 @@ body,.svc article,.card,.browser,.browser .bar,dialog{transition:background-colo
 const P=[
  {id:"pancade",name:"Pancade",kind:"Brand identity · Print",where:"Gaming & trading cards startup",logo:"lg_pancade",isNew:true,glow:"#EE3866",
   blurb:"The complete brand identity for a startup where gamers play for real trading card packs.",
-  text:["Pancade is a startup that brings competitive gaming and trading cards together: players join tournaments in the games they already play, such as Valorant, CS2 and Fortnite, to win real card packs, and its shop sells packs that are ripped open on camera.","I created the complete brand identity: a P monogram built from pixels, with a pink-to-green corner pixel, a custom pixel wordmark with offset pink and green outlines that recall an arcade screen, the app icon, the colour palette, and print materials including business cards and a sticker finished in shiny Spot UV."],
+  text:["Pancade is a startup that brings competitive gaming and trading cards together: players join tournaments in the games they already play, such as Valorant, CS2 and Fortnite, to win real card packs, and its shop sells packs that are ripped open on camera.","I created the complete brand identity: a P monogram built from pixels, with a pink-to-green corner pixel, a custom pixel wordmark with offset pink and green outlines that recall an arcade screen, the app icon, the colour palette, and print materials including business cards and a sticker finished in shiny Spot UV.","The business card is black matte stock with the pixel P and a field of stars picked out in raised Spot UV, and a pink-to-green gradient painted around its edges. Drag the 3D mockup to turn it and watch the light catch the varnish."],
   did:["Brand identity","Logo & P monogram","Custom pixel wordmark","App icon","Colour palette","Business cards & stickers"],
   scene:[{s:"pc_dark",x:26,y:2,w:52,sp:.6},{s:"pc_icon",x:3,y:28,w:30,sp:1.5},{s:"pc_palette",x:66,y:30,w:30,sp:1.7}],
-  gallery:["pc_dark","pc_icon","pc_palette","pc_lockup"]},
+  gallery:[{embed:"pancade-card/index.html?embed",wide:true,title:"Pancade business card, interactive 3D mockup"},"pc_dark","pc_icon","pc_palette","pc_lockup"]},
  {id:"dionysus-creations",name:"Dionysus Creations",kind:"Brand identity · Website",where:"Sculpture atelier",logo:"lg_dionysus",isNew:true,glow:"#C0A896",
   url:"https://allaboutconstructions.com",urlText:"allaboutconstructions.com",
   blurb:"A complete brand identity and website for an atelier crafting sculptures inspired by Greek heritage.",
@@ -696,7 +699,7 @@ const board=()=>`<div class="board"><div class="mark"><img src="img/lg_dionysus.
 function render(i){
   cur=(i+P.length)%P.length;const p=P[cur];
   document.getElementById("cs-count").textContent=`${String(cur+1).padStart(2,"0")} / ${String(P.length).padStart(2,"0")} — ${p.kind}`;
-  const gal=p.gallery.map(g=>typeof g==="string"?`<img src="${im(g)}" alt="${esc(p.name)} project visual" loading="lazy">`:`<div class="${g.wide?"wide":""}">${browser(g.s,g.b,g.b+" website")}</div>`).join("");
+  const gal=p.gallery.map(g=>typeof g==="string"?`<img src="${im(g)}" alt="${esc(p.name)} project visual" loading="lazy">`:g.embed?`<div class="embed${g.wide?" wide":""}"><iframe src="${g.embed}" title="${esc(g.title||p.name)}" loading="lazy" allowfullscreen></iframe></div>`:`<div class="${g.wide?"wide":""}">${browser(g.s,g.b,g.b+" website")}</div>`).join("");
   body.innerHTML=`<div class="cs-head"><div><span class="cap" style="color:var(--mute)">${esc(p.where)}</span><h2 class="disp" id="cs-title">${esc(p.name)}</h2></div><img src="${im(p.logo)}" alt="${esc(p.name)} logo"></div>
    <div class="cs-cols"><div>${p.text.map(t=>`<p>${esc(t)}</p>`).join("")}</div>
    <div class="cs-side">${p.url?`<a class="live" href="${p.url}" target="_blank" rel="noopener">Visit ${esc(p.urlText)} ↗</a>`:""}<span class="cap">What I delivered</span><ul>${p.did.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></div></div>

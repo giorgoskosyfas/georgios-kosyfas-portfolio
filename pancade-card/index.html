@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pancade business card</title>
+<meta name="claude:search" content="Interactive 3D mockup of a black business card for the brand Pancade, with glossy spot UV varnish on a pixel P logo and stars, a matte back and a pink-to-green gradient painted around the edges. Drag to turn the card, switch between front, back, edge and stack views and watch a moving light sweep across the varnish. A portfolio-style product render in a dark studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0d;--ink:#f1f1f3;--mute:#9b9ba4;--pink:#ef4a7d;--green:#7cc24a;--line:#25252c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Silkscreen,Inter,monospace;font-weight:400;line-height:1.05;margin:0}
+button{font:600 15px/1 Inter,system-ui,sans-serif;color:var(--ink);background:#17171c;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{position:relative;height:min(88vh,880px);min-height:460px;background:radial-gradient(120% 90% at 50% 30%,#1a1a21 0%,#0a0a0d 70%)}
+body.embed #stage{height:100vh;min-height:0}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#top{position:absolute;inset:0 0 auto 0;padding:20px clamp(16px,4vw,40px);display:flex;justify-content:space-between;gap:16px;align-items:flex-start;pointer-events:none}
+#top h1{font-size:clamp(28px,4vw,46px)}
+#top p{margin:8px 0 0;color:var(--mute);font-size:15px;max-width:38ch}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
+#bar{position:absolute;inset:auto 0 0 0;padding:16px clamp(16px,4vw,40px) 20px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;background:linear-gradient(transparent,rgba(10,10,13,.85) 45%)}
+#views{display:flex;flex-wrap:wrap;gap:8px}
+#light{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:15px}
+#light input{width:min(220px,40vw);accent-color:var(--pink);height:44px}
+.hint{color:var(--mute);font-size:13px}
+body.clean #top,body.clean #bar{display:none}
+body.embed #top{display:none}
+body.embed #bar{background:linear-gradient(transparent,rgba(10,10,13,.7) 45%)}
+</style>
+<section id="stage">
+  <div id="load">Loading mockup…</div>
+  <div id="top">
+    <div>
+      <h1>Pancade</h1>
+      <p>Business card with glossy spot UV on the logo and stars, matte black stock and a gradient painted around the edges.</p>
+    </div>
+    <span class="hint">Drag to turn the card</span>
+  </div>
+  <div id="bar">
+    <div id="views" role="group" aria-label="View">
+      <button id="v-front" aria-pressed="true">Front</button>
+      <button id="v-back" aria-pressed="false">Back</button>
+      <button id="v-edge" aria-pressed="false">Edge</button>
+      <button id="v-stack" aria-pressed="false">Stack</button>
+      <button id="motion" aria-pressed="true">Motion</button>
+    </div>
+    <label id="light">Light <input id="lightpos" type="range" min="0" max="100" value="50" aria-label="Light position"></label>
+  </div>
+</section>
+
+<style>
+#info{max-width:1240px;margin:0 auto;padding:40px clamp(16px,4vw,40px) 56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:28px}
+#info h2{font-size:20px;margin-bottom:10px}
+#info p{margin:0;color:var(--mute);max-width:60ch}
+#info .sw{display:block;height:6px;border-radius:3px;margin-bottom:16px}
+#foot{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 40px;color:var(--mute);font-size:13px}
+body.embed #info,body.embed #foot{display:none}
+</style>
+<section id="info">
+  <div><span class="sw" style="background:var(--ink)"></span><h2>Front</h2><p>Rich black on matte stock. The pixel P logo and the starfield are picked out in raised spot UV, so they catch the light as the card moves.</p></div>
+  <div><span class="sw" style="background:linear-gradient(90deg,var(--pink),var(--green))"></span><h2>Edge</h2><p>A pink-to-green gradient runs all the way around the edge of the card with a gloss finish.</p></div>
+  <div><span class="sw" style="background:#3a3a42"></span><h2>Back</h2><p>Matte black with the contact details set in the brand's pixel typeface.</p></div>
+</section>
+<p id="foot">85 × 54 mm, built from the print files. Contact details on the back are placeholder text.</p>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RectAreaLightUniformsLib} from 'three/addons/lights/RectAreaLightUniformsLib.js';
+{
+const qs=new URLSearchParams(location.search);
+if(qs.has('embed'))document.body.classList.add('embed');
+if(qs.has('clean'))document.body.classList.add('clean');
+const stage=document.getElementById('stage');
+const load=document.getElementById('load');
+const W=85,H=54,T=1.2;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.0;
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+stage.prepend(renderer.domElement);
+RectAreaLightUniformsLib.init();
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x0a0a0d);
+scene.fog=new THREE.Fog(0x0a0a0d,260,700);
+
+// studio environment: soft room + crisp light strips that the varnish reflects
+const envScene=new RoomEnvironment();
+const stripMat=new THREE.MeshBasicMaterial({color:new THREE.Color(14,14,14)});
+[[-3.5,4.5,-2,14,0.35,1.2],[3,4.8,1.5,0.35,0.35,12],[0,3.2,6.5,9,1.6,0.3],[-6.5,2.5,2,0.3,3,8]].forEach(([x,y,z,w,h,d])=>{
+  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),stripMat);m.position.set(x,y,z);envScene.add(m);
+});
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(envScene,0.02).texture;
+scene.environmentIntensity=0.5;
+
+const camera=new THREE.PerspectiveCamera(32,1,1,2000);
+camera.position.set(0,70,215);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;controls.enablePan=false;
+controls.minDistance=70;controls.maxDistance=320;controls.maxPolarAngle=Math.PI*0.48;
+controls.target.set(-6,28,0);
+
+// lights
+const key=new THREE.DirectionalLight(0xffffff,0.6);
+key.position.set(-60,140,90);key.castShadow=true;
+key.shadow.mapSize.set(2048,2048);
+Object.assign(key.shadow.camera,{left:-120,right:120,top:120,bottom:-120,near:10,far:400});
+key.shadow.bias=-0.0004;key.shadow.radius=6;
+scene.add(key);
+const sweep=new THREE.RectAreaLight(0xffffff,10,70,22);scene.add(sweep);
+const sweep2=new THREE.RectAreaLight(0xfff4f8,3,40,40);scene.add(sweep2);
+
+// floor
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(1200,1200),new THREE.MeshStandardMaterial({color:0x0f0f13,roughness:0.95}));
+floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+
+// textures
+const mgr=new THREE.LoadingManager();
+mgr.onProgress=(u,a,b)=>{load.textContent='Loading mockup… '+Math.round(a/b*100)+'%'};
+const tl=new THREE.TextureLoader(mgr);
+const aniso=renderer.capabilities.getMaxAnisotropy();
+const tex=(f,srgb)=>{const t=tl.load(f);t.anisotropy=aniso;if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t};
+const frontT=tex('front.jpg',1),backT=tex('back.jpg',1),edgeT=tex('edge.jpg',1);
+const roughT=tex('rough.png'),uvT=tex('uv.png'),bumpT=tex('bump.png'),specT=tex('spec.png');
+
+const frontM=new THREE.MeshPhysicalMaterial({map:frontT,roughness:1,roughnessMap:roughT,metalness:0,specularIntensity:1,specularIntensityMap:specT,
+  clearcoat:1,clearcoatMap:uvT,clearcoatRoughness:0.015,bumpMap:bumpT,bumpScale:2.2,envMapIntensity:1.6});
+const backM=new THREE.MeshPhysicalMaterial({map:backT,roughness:0.88,metalness:0,specularIntensity:0.35,sheen:0.25,sheenRoughness:0.9,envMapIntensity:0.8});
+const edgeM=new THREE.MeshPhysicalMaterial({map:edgeT,roughness:0.12,metalness:0,clearcoat:1,clearcoatRoughness:0.02,envMapIntensity:1.1});
+
+// moving highlight band that only shows on varnished areas (spot UV on the front, the whole edge)
+const shine={value:0.5};
+function addShine(mat,maskTex,amount){
+  mat.onBeforeCompile=sh=>{
+    sh.uniforms.uShine=shine;sh.uniforms.uMask={value:maskTex};
+    sh.fragmentShader='uniform float uShine;\nuniform sampler2D uMask;\n'+sh.fragmentShader.replace('#include <opaque_fragment>',`
+      float msk=texture2D(uMask,vMapUv).r;
+      float dd=(vMapUv.x*0.8+vMapUv.y*0.6)-uShine;
+      float band=1.3*exp(-dd*dd*1100.0)+0.22*exp(-dd*dd*70.0);
+      outgoingLight+=vec3(1.0,0.985,0.97)*band*msk*${amount.toFixed(2)};
+      #include <opaque_fragment>`);
+  };
+}
+const white=new THREE.DataTexture(new Uint8Array([255,255,255,255]),1,1);white.needsUpdate=true;
+addShine(frontM,uvT,1.5);addShine(edgeM,white,0.6);
+
+function cardGeo(){
+  const g=new THREE.BoxGeometry(W,H,T);
+  const p=g.attributes.position,uv=g.attributes.uv;
+  for(let i=0;i<16;i++){ // side faces sample the border of the gradient sheet
+    const f=Math.floor(i/4),x=p.getX(i)/W+0.5,y=p.getY(i)/H+0.5,e=0.006;
+    if(f===0)uv.setXY(i,1-e,y);else if(f===1)uv.setXY(i,e,y);else if(f===2)uv.setXY(i,x,1-e);else uv.setXY(i,x,e);
+  }
+  uv.needsUpdate=true;return g;
+}
+const geo=cardGeo();
+const mats=[edgeM,edgeM,edgeM,edgeM,frontM,backM];
+const card=()=>{const m=new THREE.Mesh(geo,mats);m.castShadow=true;m.receiveShadow=true;return m};
+
+const hero=new THREE.Group();hero.add(card());hero.position.set(8,36,18);scene.add(hero);
+const stack=new THREE.Group();
+for(let i=0;i<10;i++){const c=card();c.rotation.x=-Math.PI/2;c.position.set(Math.sin(i*2.3)*1.4,T/2+i*T,Math.cos(i*1.7)*1.2);c.rotation.z=Math.sin(i*1.3)*0.035;stack.add(c)}
+stack.position.set(-58,0,-18);stack.rotation.y=0.55;scene.add(stack);
+
+// views
+const views={
+  front:{rot:[-0.38,0.30],cam:[0,70,215],tgt:[-6,28,0]},
+  back:{rot:[-0.38,Math.PI-0.30],cam:[0,70,215],tgt:[-6,28,0]},
+  edge:{rot:[-1.05,0.55],cam:[44,44,112],tgt:[6,32,18]},
+  stack:{rot:[-0.38,0.30],cam:[-150,52,40],tgt:[-58,4,-18]}
+};
+let goal=views.front,motion=!reduce,tween=1;
+const from={cam:camera.position.clone(),tgt:controls.target.clone()};
+const rot={x:views.front.rot[0],y:views.front.rot[1]};
+function setView(n){
+  goal=views[n];tween=0;from.cam.copy(camera.position);from.tgt.copy(controls.target);
+  for(const k in views)document.getElementById('v-'+k).setAttribute('aria-pressed',k===n);
+}
+for(const k in views)document.getElementById('v-'+k).addEventListener('click',()=>setView(k));
+const mBtn=document.getElementById('motion');
+mBtn.setAttribute('aria-pressed',motion);
+mBtn.addEventListener('click',()=>{motion=!motion;mBtn.setAttribute('aria-pressed',motion)});
+const lp=document.getElementById('lightpos');
+
+function placeLights(t){
+  const k=lp.value/100-0.5+(motion?Math.sin(t*0.45)*0.42:0);
+  sweep.position.set(101+k*260,113,122);sweep.lookAt(8,36,18);
+  sweep2.position.set(-90-k*120,60,150);sweep2.lookAt(8,36,18);
+  scene.environmentRotation.y=k*2.6;
+  shine.value=motion?((t*0.22+lp.value/100)%1.7)-0.35:lp.value/100*1.7-0.35;
+}
+
+function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(stage);size();
+
+const clock=new THREE.Clock();let t=0;
+const ease=x=>x<.5?4*x*x*x:1-((-2*x+2)**3)/2;
+const vA=new THREE.Vector3(),vB=new THREE.Vector3();
+function frame(){
+  const dt=Math.min(clock.getDelta(),0.05);if(motion)t+=dt;
+  if(tween<1){tween=Math.min(1,tween+dt*1.4);const e=ease(tween);
+    camera.position.lerpVectors(from.cam,vA.set(...goal.cam),e);
+    controls.target.lerpVectors(from.tgt,vB.set(...goal.tgt),e);}
+  const swayY=motion?Math.sin(t*0.55)*0.32:0,swayX=motion?Math.sin(t*0.37)*0.08:0;
+  rot.x+=(goal.rot[0]+swayX-rot.x)*0.06;rot.y+=(goal.rot[1]+swayY-rot.y)*0.06;
+  hero.rotation.set(rot.x,rot.y,0);
+  hero.position.y=36+(motion?Math.sin(t*0.8)*1.2:0);
+  placeLights(t);
+  controls.update();renderer.render(scene,camera);
+  requestAnimationFrame(frame);
+}
+mgr.onLoad=()=>{load.remove()};
+const q=qs.get('view');
+if(q&&views[q]){setView(q);tween=1;camera.position.set(...views[q].cam);controls.target.set(...views[q].tgt);rot.x=views[q].rot[0];rot.y=views[q].rot[1];}
+frame();
+window.__mock={setT:v=>{t=v},stop:()=>{motion=false},go:()=>{motion=true}};
+}
+</script>
+</body>
+</html>
