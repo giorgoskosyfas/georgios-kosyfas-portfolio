@@ -448,6 +448,7 @@ body,.svc article,.card,.browser,.browser .bar,dialog{transition:background-colo
   <div class="clients" aria-label="Clients">
     <div class="marquee" id="marquee">
       <ul>
+        <li><img src="img/lg_pancade.webp" alt="Pancade" style="height:40px"></li>
         <li><img src="img/lg_dionysus.webp" alt="Dionysus Creations"></li>
         <li><img src="img/lg_tbak.webp" alt="TBAK Spare Parts" class="tall"></li>
         <li><img src="img/lg_via.webp" alt="Via Della Pasta" class="tall"></li>
@@ -543,6 +544,12 @@ body,.svc article,.card,.browser,.browser .bar,dialog{transition:background-colo
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const P=[
+ {id:"pancade",name:"Pancade",kind:"Brand identity · Print",where:"Gaming & trading cards startup",logo:"lg_pancade",isNew:true,glow:"#EE3866",
+  blurb:"The complete brand identity for a startup where gamers play for real trading card packs.",
+  text:["Pancade is a startup that brings competitive gaming and trading cards together: players join tournaments in the games they already play, such as Valorant, CS2 and Fortnite, to win real card packs, and its shop sells packs that are ripped open on camera.","I created the complete brand identity: a P monogram built from pixels, with a pink-to-green corner pixel, a custom pixel wordmark with offset pink and green outlines that recall an arcade screen, the app icon, the colour palette, and print materials including business cards and a sticker finished in shiny Spot UV."],
+  did:["Brand identity","Logo & P monogram","Custom pixel wordmark","App icon","Colour palette","Business cards & stickers"],
+  scene:[{s:"pc_dark",x:26,y:2,w:52,sp:.6},{s:"pc_icon",x:3,y:28,w:30,sp:1.5},{s:"pc_palette",x:66,y:30,w:30,sp:1.7}],
+  gallery:["pc_dark","pc_icon","pc_palette","pc_lockup"]},
  {id:"dionysus-creations",name:"Dionysus Creations",kind:"Brand identity · Website",where:"Sculpture atelier",logo:"lg_dionysus",isNew:true,glow:"#C0A896",
   url:"https://allaboutconstructions.com",urlText:"allaboutconstructions.com",
   blurb:"A complete brand identity and website for an atelier crafting sculptures inspired by Greek heritage.",
@@ -749,7 +756,7 @@ addEventListener("load",()=>preProgress(.35));
   R.setPixelRatio(Math.min(devicePixelRatio||1,small?1.5:2));
   const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0d0e12,9,small?26:32);
   const cam=new THREE.PerspectiveCamera(small?72:55,1,.1,120);cam.position.set(0,0,6);
-  const pics=[["dio_hero",0],["tbak_hero",1],["via_card",2],["ath_site1",3],["gopark_m",4],["tanica_web",5],["addv_m",6],["hf_site1",7],["agora_1",8],["med_site1",9],["dio_gallery",0],["via_menu",2],["athena_3d",3],["med_banner",9],["hf_web",7],["med_site2",9],["dio_atelier",0],["tbak_about",1],["via_drinks",2],["ath_site2",3],["gopark_port",4],["athena_web",3]];
+  const pics=[["pc_dark",0],["dio_hero",1],["tbak_hero",2],["via_card",3],["ath_site1",4],["gopark_m",5],["tanica_web",6],["addv_m",7],["hf_site1",8],["agora_1",9],["med_site1",10],["pc_icon",0],["dio_gallery",1],["via_menu",3],["athena_3d",4],["med_banner",10],["hf_web",8],["med_site2",10],["dio_atelier",1],["tbak_about",2],["via_drinks",3],["ath_site2",4],["gopark_port",5],["athena_web",4]];
   const N=small?16:28,DEPTH=small?44:64;
   const mgr=new THREE.LoadingManager();mgr.onProgress=(u,l,t)=>preProgress(.35+.65*l/t);mgr.onLoad=()=>preFinish();mgr.onError=()=>{};
   const loader=new THREE.TextureLoader(mgr);
@@ -868,7 +875,7 @@ document.querySelectorAll(".layers").forEach(ly=>{let sx=0;ly.addEventListener("
   ly.addEventListener("scroll",()=>{const c=ly.firstElementChild;if(!c)return;const k=Math.round(ly.scrollLeft/(c.offsetWidth+12));dots.forEach((d,i)=>d.classList.toggle("on",i===k));},{passive:true});});
 
 /* Brand logo slideshow in About */
-(function(){const box=document.getElementById("logos");if(!box)return;const L=["lg_dionysus","lg_via","lg_athena","lg_gopark","lg_tanica","lg_addv","lg_hf","lg_med","lg_twill","lg_queens","lg_eccon","lg_misssandy","lg_charisma"];
+(function(){const box=document.getElementById("logos");if(!box)return;const L=["lg_pancade","lg_dionysus","lg_via","lg_athena","lg_gopark","lg_tanica","lg_addv","lg_hf","lg_med","lg_twill","lg_queens","lg_eccon","lg_misssandy","lg_charisma"];
   box.innerHTML=L.map(n=>`<img src="img/${n}.webp" alt="" loading="lazy">`).join("");const im=[...box.children],cnt=document.getElementById("lcnt");let k=0;
   const show=()=>{im.forEach((e,i)=>e.classList.toggle("show",i===k));cnt.textContent=String(k+1).padStart(2,"0")+" / "+String(L.length).padStart(2,"0");};show();
   if(!reduce)setInterval(()=>{k=(k+1)%L.length;show();},2000);})();
