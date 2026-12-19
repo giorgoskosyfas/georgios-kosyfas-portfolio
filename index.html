@@ -155,9 +155,6 @@ body.menu-open{overflow:hidden}
 .svc p{grid-column:2;color:var(--mute);font-size:15px;max-height:0;overflow:hidden;opacity:0;transition:max-height .6s var(--ease),opacity .4s}
 .svc li:hover p,.svc li:focus-within p{max-height:80px;opacity:1}
 .svc li:hover h3{transform:translateX(10px)}
-.peek{position:fixed;left:0;top:0;width:260px;aspect-ratio:4/3;z-index:30;pointer-events:none;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.7);transition:opacity .3s,transform .4s var(--ease)}
-.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.peek img{width:100%;height:100%;object-fit:cover}
 
 /* About */
 .about{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,96px);align-items:start;margin-top:40px}
@@ -333,8 +330,8 @@ dialog.flip[open]{animation:none}
   <nav aria-label="Main">
     <ul>
       <li><a href="#work">Work</a></li>
-      <li><a href="#services">Services</a></li>
       <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -346,14 +343,13 @@ dialog.flip[open]{animation:none}
 <div class="menu" id="menu" aria-hidden="true">
   <ol>
     <li><a href="#work">Work <small>01</small></a></li>
-    <li><a href="#services">Services <small>02</small></a></li>
-    <li><a href="#about">About <small>03</small></a></li>
+    <li><a href="#about">About <small>02</small></a></li>
+    <li><a href="#services">Services <small>03</small></a></li>
     <li><a href="#contact">Contact <small>04</small></a></li>
   </ol>
   <p class="mfoot">g.kosyfas@acg.edu · Athens, Greece</p>
 </div>
 <nav class="rail" id="rail" aria-label="Chapters"></nav>
-<div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
 
 <main>
   <section class="sc hero" id="home" data-shape="gk">
@@ -375,21 +371,6 @@ dialog.flip[open]{animation:none}
   </section>
 
   <div id="projects"></div>
-
-  <section class="sc" id="services" data-shape="sphere">
-    <div class="chap" style="max-width:none">
-      <span class="cap rv"><span>Services</span><i></i><span>06</span></span>
-      <h2 class="big rv" style="--d:.06s">What I <em>do.</em></h2>
-      <ul class="svc">
-        <li class="rv" data-img="svc_logo"><span>01</span><h3>Brand identity &amp; logo design</h3><p>Logos, colour palettes, typography and brand assets, from signage to menus and business cards.</p></li>
-        <li class="rv" data-img="svc_web"><span>02</span><h3>Website design &amp; development</h3><p>Mobile-optimized, user-friendly websites that reflect your brand, in one language or several.</p></li>
-        <li class="rv" data-img="svc_3d"><span>03</span><h3>3D virtual tours &amp; VR</h3><p>Immersive, interactive tours for properties, rentals, hotels, galleries and shops.</p></li>
-        <li class="rv" data-img="svc_social"><span>04</span><h3>Social media graphics</h3><p>Scroll-stopping post and story designs that boost engagement.</p></li>
-        <li class="rv" data-img="svc_ecom"><span>05</span><h3>E-commerce websites</h3><p>Functional, beautiful online stores that drive sales.</p></li>
-        <li class="rv" data-img="svc_custom"><span>06</span><h3>Print, signage &amp; custom</h3><p>Wayfinding, flyers, banners, photobooks and tailored packages built around your goals.</p></li>
-      </ul>
-    </div>
-  </section>
 
   <section class="sc" id="about" data-shape="wave">
     <div>
@@ -422,6 +403,21 @@ dialog.flip[open]{animation:none}
     </div>
   </section>
 
+  <section class="sc" id="services" data-shape="sphere">
+    <div class="chap" style="max-width:none">
+      <span class="cap rv"><span>Services</span><i></i><span>06</span></span>
+      <h2 class="big rv" style="--d:.06s">What I <em>do.</em></h2>
+      <ul class="svc">
+        <li class="rv"><span>01</span><h3>Brand identity &amp; logo design</h3><p>Logos, colour palettes, typography and brand assets, from signage to menus and business cards.</p></li>
+        <li class="rv"><span>02</span><h3>Website design &amp; development</h3><p>Mobile-optimized, user-friendly websites that reflect your brand, in one language or several.</p></li>
+        <li class="rv"><span>03</span><h3>3D virtual tours &amp; VR</h3><p>Immersive, interactive tours for properties, rentals, hotels, galleries and shops.</p></li>
+        <li class="rv"><span>04</span><h3>Social media graphics</h3><p>Scroll-stopping post and story designs that boost engagement.</p></li>
+        <li class="rv"><span>05</span><h3>E-commerce websites</h3><p>Functional, beautiful online stores that drive sales.</p></li>
+        <li class="rv"><span>06</span><h3>Print, signage &amp; custom</h3><p>Wayfinding, flyers, banners, photobooks and tailored packages built around your goals.</p></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="sc contact" id="contact" data-shape="at">
     <span class="cap rv" style="color:var(--mute)">Contact</span>
     <h2 class="big rv" style="--d:.06s">Let’s make something <em>unforgettable.</em></h2>
@@ -431,7 +427,7 @@ dialog.flip[open]{animation:none}
 </main>
 <footer>
   <span>© <span id="yr">2026</span> Giorgos Kosyfas — Visual communicator &amp; web designer</span>
-  <span class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="mailto:g.kosyfas@acg.edu">Email</a><a href="#home">Top ↑</a></span>
+  <span class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#services">Services</a><a href="mailto:g.kosyfas@acg.edu">Email</a><a href="#home">Top ↑</a></span>
 </footer>
 
 <dialog id="cs" aria-labelledby="cs-title">
@@ -764,12 +760,6 @@ addEventListener("load",()=>preProgress(.3));
   }
   requestAnimationFrame(loop);
 })();
-
-/* Services: an image peeks out next to the cursor */
-(function(){const pk=document.getElementById("peek"),pi=pk.querySelector("img");if(!fine)return;let x=0,y=0,cx=0,cy=0,on=false;
-  document.querySelectorAll(".svc li").forEach(li=>{li.addEventListener("pointerenter",()=>{pi.src=im(li.dataset.img);pk.classList.add("on");on=true;});li.addEventListener("pointerleave",()=>{pk.classList.remove("on");on=false;});});
-  addEventListener("pointermove",e=>{x=e.clientX+150;y=e.clientY;},{passive:true});
-  (function f(){cx+=(x-cx)*.14;cy+=(y-cy)*.14;pk.style.left=cx+"px";pk.style.top=cy+"px";requestAnimationFrame(f);})();})();
 
 /* Magnetic buttons */
 if(fine&&!reduce)document.querySelectorAll(".contact .copy").forEach(el=>{
